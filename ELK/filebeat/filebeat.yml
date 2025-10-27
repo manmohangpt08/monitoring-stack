@@ -1,0 +1,60 @@
+filebeat.inputs:
+- type: log
+  enabled: true
+  paths:
+    - /var/log/httpd/ssl_access_log
+  fields:
+    log_type: systemLogs
+    app_name: apache
+    identifier: "${SERVER_NAME}"
+    environment: "${ENVIRONMENT}"
+  exclude_lines: ['GET','POST','PUT','DELETE']
+- type: log
+  enabled: true
+  paths:
+    - /var/log/mysqld.log
+  fields:
+    log_type: systemLogs
+    app_name: mysql
+    identifier: "${SERVER_NAME}"
+    environment: "${ENVIRONMENT}"
+- type: log
+  enabled: true
+  paths:
+    - /var/log/druid/coordinator.log
+  multiline.type: pattern
+  multiline.pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}'
+  multiline.negate: true
+  multiline.match: after
+  fields:
+    log_type: systemLogs
+    app_name: Druid-Coordinator
+    identifier: "${SERVER_NAME}"
+    environment: "${ENVIRONMENT}"
+  exclude_lines: ['INFO','WARN']
+- type: log
+  enabled: true
+  paths:
+    - /var/log/zookeeper/zookeeper.out
+  multiline.type: pattern
+  multiline.pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}'
+  multiline.negate: true
+  multiline.match: after
+  fields:
+    log_type: systemLogs
+    app_name: Zookeeper
+    identifier: "${SERVER_NAME}"
+    environment: "${ENVIRONMENT}"
+  exclude_lines: ['INFO','WARN']
+
+output.elasticsearch:
+  hosts: ["<ELASTICSEARCH_IP_ADDRESS>:9200"]
+  username: "<ELASTICSEARCH_USERNAME>"
+  password: "<ELASTICSEARCH_PASSWORD>"
+  index: "dev-logs-%{+yyyy.MM.dd}"
+
+setup.ilm.enabled: false
+setup.template:
+  name: "filebeat-7.16.2"
+  enabled: false
+filebeat.config.modules.path: /etc/filebeat/modules.d/*.yml

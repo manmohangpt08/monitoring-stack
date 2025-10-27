@@ -1,0 +1,22 @@
+Step 1: Build and Run Elasticsearch and Kibana using docker compose:
+# docker-compose up -d
+
+Step 2: Generate Username and password for elasticsearch:
+# docker exec -it elasticsearch bin/elasticsearch-setup-passwords auto
+
+Step 3: Update Username, Password, ENCRYPTION_KEY, REPORTING_ENCRYPTION_KEY, SECURITY_ENCRYPTION_KEY in Kibana config file and restart the kibana service
+# docker restart kibana
+
+Step 4: Access the Kibana using https://<KIBANA_BASEURL>/kibana
+
+Step 5: Install and Configure Filebeat on the servers.
+
+Step 6: Restart the Filebeat service and Start using ELK.
+
+
+## Alert Manager:
+
+Step 1: Create a docker container of elastalert2 using below command:
+docker run --net=elk_default -d --name elastalert --restart=always -v /home/opc/ELK/elastalert/elastalert.yaml:/opt/elastalert/config.yaml -v /home/opc/ELK/elastalert/rules:/opt/elastalert/rules jertel/elastalert2 --verbose
+
+Step 2: Test Alert is working or not.

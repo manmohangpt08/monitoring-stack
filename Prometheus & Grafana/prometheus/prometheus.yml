@@ -1,0 +1,54 @@
+# Global configuration
+global:
+  scrape_interval:     1s # Scrape targets every 1 seconds
+  evaluation_interval: 1s # Evaluate rules every 1 seconds
+
+scrape_configs:
+  - job_name: 'node_exporter'
+    static_configs:
+      - targets:
+        - <IP_ADDRESS>:9100
+        labels:
+          instance: 'dev'
+
+  - job_name: 'druid'
+    static_configs:
+      - targets:
+        - <IP_ADDRESS>:9101
+        labels:
+          instance: 'dev'
+    metrics_path: /metrics
+
+  - job_name: 'process_exporter'
+    static_configs:
+      - targets:
+        - <IP_ADDRESS>:9102
+        labels:
+          instance: 'dev'
+    scrape_interval: 20s
+    scrape_timeout: 15s
+
+  - job_name: 'zookeeper'
+    static_configs:
+      - targets:
+        - <IP_ADDRESS>:9103
+        labels:
+          instance: 'Dev'
+
+  - job_name: 'kafka'
+    static_configs:
+      - targets:
+        - <IP_ADDRESS>:9104
+        labels:
+          instance: 'Dev'
+    metrics_path: /metrics
+    scrape_interval: 30s
+    scrape_timeout: 25s
+
+  - job_name: 'micro-services'
+    static_configs:
+      - targets: 
+        - <IP_ADDRESS>:7070
+        labels:
+          instance: 'gateway'
+    metrics_path: /actuator/prometheus

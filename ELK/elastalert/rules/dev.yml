@@ -1,0 +1,43 @@
+name: Development-Logs-Alerts
+type: frequency
+index: dev-*
+num_events: 1
+timeframe:
+  minutes: 5
+filter:
+  - query:
+      bool:
+        should:
+          - match_phrase:
+              message: "Error"
+          - match_phrase:
+              message: "Exception"
+        must_not:
+          - match_phrase:
+              message: 'ERROR [MonitorScheduler-0]'
+realert:
+  minutes: 20
+use_strftime: false
+alert_text: "Error or Exception found in logs! \n Log Type: {}\nApp Name: {} \n Message: {}"
+alert_text_args:
+  - host.name
+  - fields.log_type
+  - fields.app_name
+  - message
+  - error_signature
+alert:
+  - email
+slack_webhook_url: 'WEBHOOK_URL'
+slack_channel_override: "#CHANNEL_NAME"
+slack_emoji_override: ":kissing_cat:"
+slack_msg_color: "warning"
+slack_parse_override: "none"
+slack_username_override: "Manmohan"
+email:
+  - "<ALERT_EMAIL_ADDRESS>"
+from_addr: "<ALERT_FROM_ADDRESS>"
+smtp_host: "smtp.gmail.com"
+smtp_port: 587
+smtp_ssl: false
+smtp_starttls: true
+smtp_auth_file: "/opt/elastalert/rules/smtp_auth_file"
